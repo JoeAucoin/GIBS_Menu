@@ -1,0 +1,338 @@
+﻿/************************************************************/
+/*****              SqlDataProvider                     *****/
+/*****                                                  *****/
+/*****                                                  *****/
+/***** Note: To manually execute this script you must   *****/
+/*****       perform a search and replace operation     *****/
+/*****       for {databaseOwner} and {objectQualifier}  *****/
+/*****                                                  *****/
+/************************************************************/
+
+
+
+/************************************************************/
+/*****              SqlDataProvider                     *****/
+/************************************************************/
+
+
+/****** Object:  Table [dbo].[GIBS_Menu_MenuTypes]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[GIBS_Menu_MenuTypes]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[GIBS_Menu_MenuTypes](
+	[MenuTypeID] [int] IDENTITY(1,1) NOT NULL,
+	[ModuleId] [int] NOT NULL,
+	[MenuTypeName] [nvarchar](255) NOT NULL,
+	[Description] [nvarchar](max) NULL,
+	[ImageURL] [nvarchar](500) NULL,
+	[HoursServed] [nvarchar](255) NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[CreatedByUserID] [int] NOT NULL,
+	[CreatedOnDate] [datetime] NOT NULL,
+	[LastModifiedByUserID] [int] NOT NULL,
+	[LastModifiedOnDate] [datetime] NOT NULL,
+ CONSTRAINT [PK_GIBS_Menu_MenuTypes] PRIMARY KEY CLUSTERED 
+(
+	[MenuTypeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+END
+GO
+
+/****** Object:  Table [dbo].[MenuCategory]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MenuCategory]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[MenuCategory](
+	[CategoryID] [int] IDENTITY(1,1) NOT NULL,
+	[CategoryName] [nvarchar](255) NOT NULL,
+	[CategoryDescription] [nvarchar](max) NULL,
+	[CategoryIcon] [nvarchar](max) NULL,
+	[SortOrder] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[ModuleId] [int] NOT NULL,
+	[MenuTypeID] [int] NOT NULL,
+	[CreatedOnDate] [datetime] NOT NULL,
+	[CreatedByUserId] [int] NOT NULL,
+	[LastModifiedOnDate] [datetime] NULL,
+	[LastModifiedByUserId] [int] NULL,
+	
+ CONSTRAINT [PK_MenuCategory] PRIMARY KEY CLUSTERED 
+(
+	[CategoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+END
+GO
+
+/****** Object:  Table [dbo].[MenuItem]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MenuItem]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[MenuItem](
+	[ItemID] [int] IDENTITY(1,1) NOT NULL,
+	[ModuleID] [int] NOT NULL,
+	[CategoryID] [int] NOT NULL,
+	[ItemName] [nvarchar](255) NOT NULL,
+	[Price] [decimal](18, 2) NULL,
+	[PriceNote] [nvarchar](255) NULL,
+	[ItemDescription] [nvarchar](max) NULL,
+	[ItemImage] [nvarchar](max) NULL,
+	[Calories] [int] NULL,
+	[Protein] [decimal](18, 2) NULL,
+	[Fat] [decimal](18, 2) NULL,
+	[Carbohydrates] [decimal](18, 2) NULL,
+	[Sodium] [decimal](18, 2) NULL,
+	[IsNewItem] [bit] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[MenuTypeID] [int] NULL,
+	[CreatedOnDate] [datetime] NOT NULL,
+	[CreatedByUserId] [int] NOT NULL,
+	[LastModifiedOnDate] [datetime] NULL,
+	[LastModifiedByUserId] [int] NULL,
+	
+ CONSTRAINT [PK_MenuItem] PRIMARY KEY CLUSTERED 
+(
+	[ItemID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+END
+GO
+
+/****** Object:  Table [dbo].[MenuItem_MenuItemAttribute]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MenuItem_MenuItemAttribute]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[MenuItem_MenuItemAttribute](
+	[MenuItemID] [int] NOT NULL,
+	[AttributeID] [int] NOT NULL,
+ CONSTRAINT [PK_MenuItem_MenuItemAttribute] PRIMARY KEY CLUSTERED 
+(
+	[MenuItemID] ASC,
+	[AttributeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+END
+GO
+
+/****** Object:  Table [dbo].[MenuItemAttribute]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MenuItemAttribute]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[MenuItemAttribute](
+	[AttributeID] [int] IDENTITY(1,1) NOT NULL,
+	[AttributeName] [nvarchar](50) NOT NULL,
+	[AttDescription] [nvarchar](255) NULL,
+	[AttributeIcon] [nvarchar](max) NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[ModuleId] [int] NOT NULL,
+	[CreatedOnDate] [datetime] NOT NULL,
+	[CreatedByUserId] [int] NOT NULL,
+	[LastModifiedOnDate] [datetime] NULL,
+	[LastModifiedByUserId] [int] NULL,
+ CONSTRAINT [PK_MenuItemAttribute] PRIMARY KEY CLUSTERED 
+(
+	[AttributeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+END
+GO
+
+/****** Object:  Table [dbo].[MenuOption]    Script Date: 6/9/2025 9:25:11 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[MenuOption]') AND type in (N'U'))
+BEGIN
+CREATE TABLE [dbo].[MenuOption](
+	[OptionID] [int] IDENTITY(1,1) NOT NULL,
+	[OptionName] [nvarchar](255) NOT NULL,
+	[OptionPrice] [decimal](18, 2) NULL,
+	[OptionImage] [nvarchar](max) NULL,
+	[MOCalories] [int] NULL,
+	[MOProtein] [decimal](18, 2) NULL,
+	[MOFat] [decimal](18, 2) NULL,
+	[MOCarbohydrates] [decimal](18, 2) NULL,
+	[MOSodium] [decimal](18, 2) NULL,
+	[ItemID] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_MenuOption] PRIMARY KEY CLUSTERED 
+(
+	[OptionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_GIBS_Menu_MenuTypes_IsActive]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[GIBS_Menu_MenuTypes] ADD  CONSTRAINT [DF_GIBS_Menu_MenuTypes_IsActive]  DEFAULT ((1)) FOR [IsActive]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_GIBS_Menu_MenuTypes_SortOrder]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[GIBS_Menu_MenuTypes] ADD  CONSTRAINT [DF_GIBS_Menu_MenuTypes_SortOrder]  DEFAULT ((0)) FOR [SortOrder]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuCateg__SortO__7DF8932B]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuCategory] ADD  DEFAULT ((0)) FOR [SortOrder]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuCateg__IsAct__7EECB764]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuCategory] ADD  DEFAULT ((1)) FOR [IsActive]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_MenuCategory_MenuTypeID]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuCategory] ADD  CONSTRAINT [DF_MenuCategory_MenuTypeID]  DEFAULT ((0)) FOR [MenuTypeID]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItem__IsNewI__01C9240F]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItem] ADD  DEFAULT ((0)) FOR [IsNewItem]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItem__IsActi__02BD4848]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItem] ADD  DEFAULT ((1)) FOR [IsActive]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItem__Create__03B16C81]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItem] ADD  DEFAULT (getdate()) FOR [CreatedOnDate]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItem__Create__04A590BA]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItem] ADD  DEFAULT ((-1)) FOR [CreatedByUserId]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF_MenuItem_SortOrder]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItem] ADD  CONSTRAINT [DF_MenuItem_SortOrder]  DEFAULT ((0)) FOR [SortOrder]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItemA__IsAct__0781FD65]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItemAttribute] ADD  DEFAULT ((1)) FOR [IsActive]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItemA__SortO__0876219E]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItemAttribute] ADD  DEFAULT ((0)) FOR [SortOrder]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItemA__Creat__096A45D7]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItemAttribute] ADD  DEFAULT (getdate()) FOR [CreatedOnDate]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuItemA__Creat__0A5E6A10]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuItemAttribute] ADD  DEFAULT ((-1)) FOR [CreatedByUserId]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[DF__MenuOptio__IsAct__0F231F2D]') AND type = 'D')
+BEGIN
+ALTER TABLE [dbo].[MenuOption] ADD  DEFAULT ((1)) FOR [IsActive]
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuCategory]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem]'))
+ALTER TABLE [dbo].[MenuItem]  WITH CHECK ADD  CONSTRAINT [FK_MenuItem_MenuCategory] FOREIGN KEY([CategoryID])
+REFERENCES [dbo].[MenuCategory] ([CategoryID])
+ON DELETE CASCADE
+GO
+
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuCategory]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem]'))
+ALTER TABLE [dbo].[MenuItem] CHECK CONSTRAINT [FK_MenuItem_MenuCategory]
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_Modules]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem]'))
+ALTER TABLE [dbo].[MenuItem]  WITH CHECK ADD  CONSTRAINT [FK_MenuItem_Modules] FOREIGN KEY([ModuleID])
+REFERENCES [dbo].[Modules] ([ModuleID])
+ON DELETE CASCADE
+GO
+
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_Modules]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem]'))
+ALTER TABLE [dbo].[MenuItem] CHECK CONSTRAINT [FK_MenuItem_Modules]
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuItemAttribute_Attribute]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem_MenuItemAttribute]'))
+ALTER TABLE [dbo].[MenuItem_MenuItemAttribute]  WITH CHECK ADD  CONSTRAINT [FK_MenuItem_MenuItemAttribute_Attribute] FOREIGN KEY([AttributeID])
+REFERENCES [dbo].[MenuItemAttribute] ([AttributeID])
+ON DELETE CASCADE
+GO
+
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuItemAttribute_Attribute]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem_MenuItemAttribute]'))
+ALTER TABLE [dbo].[MenuItem_MenuItemAttribute] CHECK CONSTRAINT [FK_MenuItem_MenuItemAttribute_Attribute]
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuItemAttribute_MenuItem]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem_MenuItemAttribute]'))
+ALTER TABLE [dbo].[MenuItem_MenuItemAttribute]  WITH CHECK ADD  CONSTRAINT [FK_MenuItem_MenuItemAttribute_MenuItem] FOREIGN KEY([MenuItemID])
+REFERENCES [dbo].[MenuItem] ([ItemID])
+ON DELETE CASCADE
+GO
+
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuItem_MenuItemAttribute_MenuItem]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuItem_MenuItemAttribute]'))
+ALTER TABLE [dbo].[MenuItem_MenuItemAttribute] CHECK CONSTRAINT [FK_MenuItem_MenuItemAttribute_MenuItem]
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuOption_MenuItem]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuOption]'))
+ALTER TABLE [dbo].[MenuOption]  WITH CHECK ADD  CONSTRAINT [FK_MenuOption_MenuItem] FOREIGN KEY([ItemID])
+REFERENCES [dbo].[MenuItem] ([ItemID])
+ON DELETE CASCADE
+GO
+
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[dbo].[FK_MenuOption_MenuItem]') AND parent_object_id = OBJECT_ID(N'[dbo].[MenuOption]'))
+ALTER TABLE [dbo].[MenuOption] CHECK CONSTRAINT [FK_MenuOption_MenuItem]
+GO
+
+

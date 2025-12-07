@@ -1,0 +1,173 @@
+<dotnetnuke type="Package" version="5.0">
+  <packages>
+    <package name="GIBS_Menu" type="Module" version="00.00.06">
+      <friendlyName>GIBS Restaurant Menu</friendlyName>
+      <description>GIBS Restaurant Menu Module</description>
+      <iconFile>~/DesktopModules/GIBS_Menu/images/GIBS-Menu-Module.png</iconFile>
+      <owner>
+        <name>gibs.com</name>
+        <organization>gibs.com</organization>
+        <url>https://www.gibs.com/</url>
+        <email>modules@gibs.com</email>
+      </owner>
+      <license src="License.txt"></license>
+      <releaseNotes src="ReleaseNotes.txt"></releaseNotes>
+      <azureCompatible>true</azureCompatible>
+      <dependencies>
+        <dependency type="CoreVersion">09.08.00</dependency>
+      </dependencies>
+      
+      <components>
+        <component type="Script">
+          <scripts>
+            <basePath>DesktopModules\GIBS_Menu</basePath>
+            <script type="Install">
+              <path>Providers\DataProviders\SqlDataProvider</path>
+              <name>00.00.01.SqlDataProvider</name>
+              <version>00.00.01</version>
+            </script>
+            <script type="Install">
+              <path>Providers\DataProviders\SqlDataProvider</path>
+              <name>00.00.04.SqlDataProvider</name>
+              <version>00.00.04</version>
+            </script>
+            <script type="UnInstall">
+              <path>Providers\DataProviders\SqlDataProvider</path>
+              <name>Uninstall.SqlDataProvider</name>
+              <version>00.00.06</version>
+            </script>
+          </scripts>
+        </component>
+
+        <component type="ResourceFile">
+          <resourceFiles>
+            <basePath>DesktopModules/GIBS_Menu</basePath>
+            <resourceFile>
+              <name>Resources.zip</name>
+            </resourceFile>
+          </resourceFiles>
+        </component>
+
+        <component type="Module">
+          <desktopModule>
+            <moduleName>GIBS_Menu</moduleName>
+            <foldername>GIBS_Menu</foldername>
+            <businessControllerClass>GIBS.Modules.GIBS_Menu.Components.FeatureController, GIBS_Menu</businessControllerClass>
+            <supportedFeatures>
+              <supportedFeature>IPortable</supportedFeature>
+              <supportedFeature>ISearchable</supportedFeature>
+              <supportedFeature>IUpgradeable</supportedFeature>
+            </supportedFeatures>
+            <moduleDefinitions>
+              <moduleDefinition>
+                <friendlyName>GIBS_Menu</friendlyName>
+                <defaultCacheTime>0</defaultCacheTime>
+                <moduleControls>
+                  <moduleControl>
+                    <controlKey />
+                    <controlSrc>DesktopModules/GIBS_Menu/View.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle />
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpUrl />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                  <moduleControl>
+                    <controlKey>Edit</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/Edit.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Edit Content</controlTitle>
+                    <controlType>Edit</controlType>
+                    <iconFile />
+                    <helpUrl />
+                    <viewOrder>0</viewOrder>
+                    <supportsPopUps>True</supportsPopUps>
+                  </moduleControl>
+                  <moduleControl>
+                    <controlKey>CategoryManager</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/CategoryManager.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Manage Categories</controlTitle>
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpURL />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                  <moduleControl>
+                    <controlKey>MenuItemManager</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/MenuItemManager.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Manage Menu Items</controlTitle>
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpURL />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                  <moduleControl>
+                    <controlKey>MenuTypeManager</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/MenuTypeManager.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Manage Menu Types</controlTitle>
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpURL />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>                  
+                  <moduleControl>
+                    <controlKey>MenuItemAttributeManager</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/MenuItemAttributeManager.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Manage Item Attributes</controlTitle>
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpURL />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+
+                  <moduleControl>
+                    <controlKey>AttributeEdit</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/MenuItemAttributeEdit.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>Edit Item Attribute</controlTitle>
+                    <controlType>View</controlType>
+                    <iconFile />
+                    <helpURL />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                  <moduleControl>
+                    <controlKey>Settings</controlKey>
+                    <controlSrc>DesktopModules/GIBS_Menu/Settings.ascx</controlSrc>
+                    <supportsPartialRendering>False</supportsPartialRendering>
+                    <controlTitle>GIBS_Menu Settings</controlTitle>
+                    <controlType>Edit</controlType>
+                    <iconFile />
+                    <helpUrl />
+                    <viewOrder>0</viewOrder>
+                  </moduleControl>
+                </moduleControls>
+              </moduleDefinition>
+            </moduleDefinitions>
+          </desktopModule>
+          <eventMessage>
+            <processorType>DotNetNuke.Entities.Modules.EventMessageProcessor, DotNetNuke</processorType>
+            <processorCommand>UpgradeModule</processorCommand>
+            <attributes>
+              <businessControllerClass>GIBS.Modules.GIBS_Menu.Components.FeatureController, GIBS_Menu</businessControllerClass>
+              <desktopModuleID>[DESKTOPMODULEID]</desktopModuleID>
+              <upgradeVersionsList>00.00.01</upgradeVersionsList>
+            </attributes>
+          </eventMessage>
+        </component>
+        <component type="Assembly">
+          <assemblies>
+            <assembly>
+              <name>GIBS_Menu.dll</name>
+              <path>bin</path>
+            </assembly>
+          </assemblies>
+        </component>
+      </components>
+    </package>
+  </packages>
+</dotnetnuke>

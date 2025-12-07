@@ -1,0 +1,13 @@
+﻿-- Check if the 'ModuleId' column already exists in the 'MenuCategory' table
+
+IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE Name = N'AttributeCode' AND Object_ID = Object_ID(N'dbo.MenuItemAttribute'))
+BEGIN
+    ALTER TABLE dbo.MenuItemAttribute
+    ADD AttributeCode NVARCHAR(2) NULL;
+END
+
+IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE Name = N'AttributeColor' AND Object_ID = Object_ID(N'dbo.MenuItemAttribute'))
+BEGIN
+    ALTER TABLE dbo.MenuItemAttribute
+    ADD AttributeColor NVARCHAR(7) NULL;
+END
