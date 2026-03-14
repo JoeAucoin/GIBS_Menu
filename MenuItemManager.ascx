@@ -105,7 +105,7 @@
              <li><asp:LinkButton ID="lnkMenuItemAttribute" runat="server"
      CssClass="btn btn-primary" Text="Manage Attributes"
       OnClick="lnkMenuItemAttribute_Click" /></li>
-             <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-default" OnClick="btnReturn_Click" CausesValidation="false" /></li>
+             <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-outline-primary" OnClick="btnReturn_Click" CausesValidation="false" /></li>
         </ul>
 
     </div>
@@ -176,7 +176,7 @@
 </div>
 
 <div class="dnnForm dnnSection">
-            <h5 class="text-center" data-toggle="collapse" data-target="#nutritionalInfo" style="cursor: pointer;">
+            <h5 class="text-center" data-bs-toggle="collapse" data-bs-target="#nutritionalInfo" style="cursor: pointer;">
     Nutritional Information &nbsp; &#43; 
 </h5>
 <div id="nutritionalInfo" class="collapse">
@@ -209,7 +209,7 @@
   
              <%-- NEW SECTION FOR MENU ITEM ATTRIBUTES --%>
             <div class="dnnForm dnnSection">
-                <h5 class="text-center" data-toggle="collapse" data-target="#menuAttributes" style="cursor: pointer;">Dietary Restrictions &nbsp; &#43; </h5>
+                <h5 class="text-center" data-bs-toggle="collapse" data-bs-target="#menuAttributes" style="cursor: pointer;">Dietary Restrictions &nbsp; &#43; </h5>
                <div id="menuAttributes" class="collapse">
                 <div class="dnnFormItem">
                     <dnn:Label ID="lblMenuItemAttributes" runat="server" Text="Select Attributes" ControlName="cblMenuItemAttributes" Suffix=":" />
@@ -221,8 +221,8 @@
 
   <%-- NEW SECTION FOR MENU ITEM OPTIONS --%>
   <div class="dnnForm dnnSection" id="menuuOptionSection" runat="server" Visible="false">
-      <h5 class="text-center" data-toggle="collapse" data-target="#menuOptions" style="cursor: pointer;">Menu Item Options &nbsp; &#43; </h5>
-      <div id="menuOptions" class="collapse <%# menuuOptionSection.Visible ? "in" : "" %>">
+      <h5 class="text-center" data-bs-toggle="collapse" data-bs-target="#menuOptions" style="cursor: pointer;">Menu Item Options &nbsp; &#43; </h5>
+      <div id="menuOptions" class="collapse <%# menuuOptionSection.Visible ? "show" : "" %>">
       <p class="text-center">Add options for this menu item (e.g., "Add Grilled Chicken").</p>
 
       <!-- Add controls for managing options here (e.g., GridView, TextBox, Buttons) -->
@@ -318,7 +318,7 @@
            <ul class="dnnActions dnnClear">
                 <li><asp:LinkButton ID="cmdSave" runat="server" Text="Save" CssClass="btn btn-primary" ValidationGroup="Save" OnClick="cmdSave_Click"></asp:LinkButton></li>
                 <li><asp:LinkButton ID="cmdSaveAndAddOptions" runat="server" Text="Save and Add Options" ValidationGroup="Save" CssClass="btn btn-primary" OnClick="cmdSaveAndAddOptions_Click"></asp:LinkButton></li> 
-               <li><asp:LinkButton ID="cmdCancel" runat="server" Text="Cancel" CssClass="btn btn-default" OnClick="cmdCancel_Click" CausesValidation="false"></asp:LinkButton></li>
+               <li><asp:LinkButton ID="cmdCancel" runat="server" Text="Cancel" CssClass="btn btn-outline-primary" OnClick="cmdCancel_Click" CausesValidation="false"></asp:LinkButton></li>
             </ul>
         </fieldset>
     </div>

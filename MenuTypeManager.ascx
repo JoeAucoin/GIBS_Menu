@@ -137,7 +137,7 @@
              <li><asp:LinkButton ID="lnkManageMenuItems" runat="server"
     CssClass="btn btn-primary" Text="Manage Menu Items"
     OnClick="lnkManageMenuItems_Click" />	</li>
-             <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-default" OnClick="btnReturn_Click" CausesValidation="false" /></li>
+             <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-outline-primary" OnClick="btnReturn_Click" CausesValidation="false" /></li>
         </ul>
 
 

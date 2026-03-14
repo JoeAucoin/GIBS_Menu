@@ -100,6 +100,6 @@
       CssClass="btn btn-primary" Text="Manage Categories"
        OnClick="lnkManageCategories_Click" /></li>
     
-    <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-default" OnClick="btnReturn_Click" /></li>
+    <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-outline-primary" OnClick="btnReturn_Click" /></li>
         </ul>
 </asp:Panel>

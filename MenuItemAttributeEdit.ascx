@@ -45,7 +45,7 @@
         </fieldset>
     <ul class="dnnActions dnnClear">
         <li><asp:LinkButton ID="cmdSave" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="cmdSave_Click" /></li>
-        <li><asp:LinkButton ID="cmdCancel" runat="server" Text="Cancel" CssClass="btn btn-default" OnClick="cmdCancel_Click" CausesValidation="false" /></li>
+        <li><asp:LinkButton ID="cmdCancel" runat="server" Text="Cancel" CssClass="btn btn-outline-primary" OnClick="cmdCancel_Click" CausesValidation="false" /></li>
     </ul>
 </div>
 

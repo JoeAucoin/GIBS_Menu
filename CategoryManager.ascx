@@ -95,7 +95,7 @@
 <asp:LinkButton ID="lnkMenuItemAttribute" runat="server"
 CssClass="btn btn-primary" Text="Manage Attributes"
  OnClick="lnkMenuItemAttribute_Click" /></li>
-       <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-default" OnClick="btnReturn_Click" /></li>
+       <li> <asp:LinkButton ID="btnReturn" runat="server" Text="Return" CssClass="btn btn-outline-primary" OnClick="btnReturn_Click" /></li>
        </ul>
 </div>
 </asp:Panel>

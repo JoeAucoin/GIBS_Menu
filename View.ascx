@@ -112,7 +112,7 @@
               <asp:HyperLink ID="lnkMenuType" runat="server"
     Text='<%# Eval("MenuTypeName") %>'
     NavigateUrl='<%# GetMenuTypeUrl(Eval("MenuTypeName"), Eval("MenuTypeID")) %>'
-    CssClass="btn btn-lg btn-default"></asp:HyperLink></nobr>      
+    CssClass="btn btn-lg btn-outline-primary"></asp:HyperLink></nobr>      
         </span> &nbsp; 
     </ItemTemplate>
     <FooterTemplate>
@@ -138,7 +138,7 @@
     <FooterTemplate>
         </div>
         
-     <hr />
+    
     </FooterTemplate>
 </asp:Repeater>
 
@@ -153,7 +153,7 @@
         <asp:Repeater ID="rptMenuItemsInCategory" runat="server" DataSource='<%# Eval("MenuItems") %>'>
             <ItemTemplate>
                 <div class="row mb-3">
-                    <div class="col-md-8 col-md-offset-2">
+                    <div class="col-md-8 offset-md-2">
                         <div style="display:flex;justify-content:space-between;align-items:baseline;">
                             <h4 class="itemName" style="margin-bottom:0;">
                                 <asp:HyperLink ID="lnkEditItem" runat="server"
@@ -177,8 +177,8 @@
             </ItemTemplate>
             <FooterTemplate>
                 <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <hr />
+                    <div class="col-md-8 offset-md-2">
+                        <hr class="w-80 mx-auto text-primary" style="opacity: 1;width:100%">
                     </div>
                 </div>
             </FooterTemplate>
@@ -198,7 +198,7 @@
     </HeaderTemplate>
     <ItemTemplate>
         <div class="row mb-3">
-            <div class="col-md-8 col-md-offset-2">
+            <div class="col-md-8 offset-md-2">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                     <h4 class="itemName" style="margin-bottom:0;">
                         <asp:HyperLink ID="lnkEditItem" runat="server"
@@ -229,7 +229,7 @@
 
 
 <div class="row">
-    <div class="col-md-8 col-md-offset-2">
+    <div class="col-md-8 offset-md-2">
 <div class="menuFooter">
     <asp:Literal ID="LiteralMenuFooter" runat="server"></asp:Literal>
 </div>
@@ -240,7 +240,7 @@
 <br />&nbsp;
 <br />&nbsp;
 
-                <h5 class="text-center" data-toggle="collapse" data-target="#mgtLinks" style="cursor: pointer;">
+                <h5 class="text-center" data-bs-toggle="collapse" data-bs-target="#mgtLinks" style="cursor: pointer;">
     Manage Menu &nbsp; &#43; <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-from-line-icon lucide-arrow-down-from-line"><path d="M19 3H5"/><path d="M12 21V7"/><path d="m6 15 6 6 6-6"/></svg>
 </h5>
 <div id="mgtLinks" class="collapse">
@@ -251,7 +251,7 @@
     OnClick="lnkManageMenuItems_Click" />	
 
 <asp:LinkButton ID="lnkAddNewMenuItem" runat="server"
-    CssClass="btn btn-default" Text="Add New Menu Item" OnClick="lnkAddNewMenuItem_Click"
+    CssClass="btn btn-outline-primary" Text="Add New Menu Item" OnClick="lnkAddNewMenuItem_Click"
      />	
 
     <%-- Existing Add New Item link - now asp:LinkButton --%>
@@ -263,7 +263,7 @@
     <%-- Existing Add New Item link - now asp:LinkButton --%>
     <asp:LinkButton ID="cmdAddCategory" runat="server"
         CommandName="Edit" CommandArgument="-1"
-        Text="Add New Category" CssClass="btn btn-default"
+        Text="Add New Category" CssClass="btn btn-outline-primary"
          OnClick="cmdAddCategory_Click" />
     
     <%-- NEW: Manage Categories Link - now asp:LinkButton --%>

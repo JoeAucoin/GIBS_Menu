@@ -1,6 +1,6 @@
 <dotnetnuke type="Package" version="5.0">
   <packages>
-    <package name="GIBS_Menu" type="Module" version="00.00.06">
+    <package name="GIBS_Menu" type="Module" version="00.00.07">
       <friendlyName>GIBS Restaurant Menu</friendlyName>
       <description>GIBS Restaurant Menu Module</description>
       <iconFile>~/DesktopModules/GIBS_Menu/images/GIBS-Menu-Module.png</iconFile>
@@ -34,7 +34,7 @@
             <script type="UnInstall">
               <path>Providers\DataProviders\SqlDataProvider</path>
               <name>Uninstall.SqlDataProvider</name>
-              <version>00.00.06</version>
+              <version>00.00.07</version>
             </script>
           </scripts>
         </component>
